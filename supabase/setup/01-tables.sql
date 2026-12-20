@@ -1,0 +1,79 @@
+-- AD ExamHub initial Supabase/PostgreSQL schema
+-- Apply in a NEW Supabase project only after reviewing the setup guide.
+create extension if not exists pgcrypto;
+
+create type public.member_role as enum ('owner','admin','examiner','student');
+create type public.exam_status as enum ('draft','published','closed');
+
+create table public.institutions (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (length(trim(name)) between 2 and 160),
+  slug text not null unique check (slug ~ '^[a-z0-9-]{3,60}$'),
+  owner_id uuid not null references auth.users(id) on delete restrict,
+  created_at timestamptz not null default now()
+);
+
+create table public.memberships (
+  institution_id uuid not null references public.institutions(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  role public.member_role not null default 'student',
+  created_at timestamptz not null default now(),
+  primary key (institution_id,user_id)
+);
+
+create table public.exams (
+  id uuid primary key default gen_random_uuid(),
+  institution_id uuid not null references public.institutions(id) on delete cascade,
+  title text not null check (length(trim(title)) between 2 and 200),
+  instructions text not null default '',
+  duration_minutes integer not null check (duration_minutes between 1 and 300),
+  status public.exam_status not null default 'draft',
+  starts_at timestamptz,
+  ends_at timestamptz,
+  created_by uuid not null references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (ends_at is null or starts_at is null or ends_at > starts_at)
+);
+
+create table public.questions (
+  id uuid primary key default gen_random_uuid(),
+  exam_id uuid not null references public.exams(id) on delete cascade,
+  position integer not null check (position > 0),
+  prompt text not null check (length(trim(prompt)) > 0),
+  option_a text not null,
+  option_b text not null,
+  option_c text not null,
+  option_d text not null,
+  points numeric(7,2) not null default 1 check (points > 0),
+  unique (exam_id,position)
+);
+
+-- Answer keys are stored separately so student question queries cannot expose them.
+create table public.answer_keys (
+  question_id uuid primary key references public.questions(id) on delete cascade,
+  correct_option char(1) not null check (correct_option in ('A','B','C','D'))
+);
+
+create table public.attempts (
+  id uuid primary key default gen_random_uuid(),
+  exam_id uuid not null references public.exams(id) on delete cascade,
+  student_id uuid not null references auth.users(id) on delete cascade,
+  started_at timestamptz not null default now(),
+  submitted_at timestamptz,
+  score numeric(9,2),
+  max_score numeric(9,2),
+  status text not null default 'in_progress' check (status in ('in_progress','submitted','graded')),
+  created_at timestamptz not null default now()
+);
+
+create table public.answers (
+  attempt_id uuid not null references public.attempts(id) on delete cascade,
+  question_id uuid not null references public.questions(id) on delete cascade,
+  selected_option char(1) check (selected_option in ('A','B','C','D')),
+  primary key (attempt_id,question_id)
+);
+
+create index exams_institution_status_idx on public.exams(institution_id,status);
+create index questions_exam_position_idx on public.questions(exam_id,position);
+create index attempts_student_idx on public.attempts(student_id,created_at desc);
