@@ -1,15 +1,13 @@
 {
-  "id": "./",
-  "name": "AD ExamHub",
-  "short_name": "ExamHub",
-  "description": "Computer-based testing for schools and tutorial centres.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f7f6fc",
-  "theme_color": "#24105b",
-  "icons": [
-    { "src": "./assets/examhub-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
-  ]
+  "id":"./",
+  "name":"TIMELESS PREP",
+  "short_name":"Timeless Prep",
+  "description":"Practise JAMB, WAEC and NECO CBT examinations.",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"portrait",
+  "background_color":"#f4f7fd",
+  "theme_color":"#101d45",
+  "icons":[{"src":"./assets/examhub-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
