@@ -1,37 +1,23 @@
-# AD ExamHub
+# TIMELESS PREP
 
-AD ExamHub is a mobile-friendly computer-based testing platform concept by AD Web Solution.
+A mobile-friendly CBT practice website for JAMB, WAEC and NECO preparation.
 
-## Current build
-- Responsive product landing page
-- Royal-purple, electric-blue and soft-white visual identity
-- Interactive administrator dashboard preview
-- Student CBT demo with multiple-choice questions and countdown timer
-- Automatic marking and result history
-- Demo exams and results saved locally in the browser
-- Installable PWA manifest, app icon and basic offline shell caching
+## Included in this starter build
+- Public landing page for TIMELESS PREP
+- Student practice portal with JAMB, WAEC and NECO selection
+- Science, Art and Commercial subject groups
+- Subject-based tests and timed multiple-choice practice
+- Automatic objective marking and local result history
+- Question manager with JSON import/export
+- Responsive layout and basic installable/offline app shell
 
-## Try the demo
-Open `index.html` on the deployed site and select **Try demo**, or open `dashboard.html`.
+## Important current limitation
+This is a **front-end starter/demo**, not yet a live multi-student service. Questions and results are stored in the browser's local storage. This means each device/browser has its own question bank and result history; an administrator adding a question on one device does not publish it to other students. There is no real student account, shared database, admin password, online synchronisation or payment system yet.
 
-## Simple setup direction
-This version does not use Supabase. The current demo runs in the browser and stores its sample data locally on that device.
+## How to test
+Open the deployed site and select **Start free practice**. To add questions, open **Question manager**, select the exam/group/subject, fill the test title and question/options, then select the correct answer and press **Add question**. Repeat to build a 50-question test. Export the question bank as JSON to back it up, or import a previously exported bank on another browser.
 
-## Important limitations
-This is currently a frontend demonstration, not a live multi-school examination service. Local browser storage does not sync between students, devices or institutions. Real student accounts, shared question banks, institution separation, online results and payment processing require a backend service before public production use.
+## Next production stage
+Connect a secure hosted database and authentication, create separate admin/student roles, publish one shared question bank, synchronise results, add moderation and security controls, and test before accepting real student data or payments.
 
-## Next development steps
-1. Improve the exam editor and question bank.
-2. Build a simple hosted backend for accounts, institutions, exams and results.
-3. Connect the dashboards to that backend and test permissions.
-4. Add subscription billing and institution management.
-5. Complete security and production testing.
-6. Package and test the Android application for Play Store submission.
-
-## Installable web app
-The repository includes a web app manifest and service worker. PWA installation requires deployment over HTTPS. Offline caching currently covers the app shell only.
-
-## Website deployment
-A GitHub Actions workflow is included at `.github/workflows/deploy-pages.yml`. It publishes the static website when code is pushed to `main`.
-
-To enable deployment, open repository **Settings → Pages** and set the build/deployment source to **GitHub Actions** if GitHub asks for it. Check the **Actions** tab for the deployment result.
+Only add original questions or material you have permission to use. Do not label practice questions as official past questions unless their source and permission are verified.
