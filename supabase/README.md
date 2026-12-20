@@ -27,3 +27,16 @@ This folder contains the first PostgreSQL schema for AD ExamHub.
 
 ## Next implementation stage
 Connect the frontend to Supabase Auth and these tables, then add server-side exam submission/scoring, institutional membership invitations, audit logs and production testing.
+
+## Secure exam submission function
+
+The Edge Function source is at `functions/submit-attempt/index.ts`. It validates the signed-in user and calls the database grading function so the browser never receives the service-role key.
+
+After creating your Supabase project and applying the full `schema.sql`:
+1. Install the Supabase CLI on a computer, or use an environment where the CLI is available.
+2. Link the local project to your Supabase project.
+3. Deploy the function with `supabase functions deploy submit-attempt`.
+4. Configure the function's Supabase project environment variables through Supabase. Do not paste the service-role key into this repository or into chat.
+5. Test with a test account and test exam before using real learners.
+
+The Edge Function source is committed, but it is not deployed until a Supabase project exists and the owner deploys it.
