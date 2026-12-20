@@ -160,3 +160,53 @@ with check (exists (select 1 from public.attempts a where a.id=attempt_id and a.
 
 -- IMPORTANT: production scoring/submission must be performed by a trusted server-side
 -- function or Edge Function. Never send the Supabase service-role key to a browser.
+
+
+-- Guardrails: student clients must not be able to forge scores or submission state.
+drop policy if exists "students update own in-progress attempts" on public.attempts;
+
+create or replace function public.guard_attempt_insert()
+returns trigger language plpgsql
+as $$ begin
+  if auth.uid() is not null then
+    if new.student_id <> auth.uid() then
+      raise exception 'An attempt can only be created for the signed-in student';
+    end if;
+    new.started_at := now();
+    new.submitted_at := null;
+    new.score := null;
+    new.max_score := null;
+    new.status := 'in_progress';
+  end if;
+  return new;
+end $$;
+create trigger attempts_guard_insert before insert on public.attempts
+for each row execute function public.guard_attempt_insert();
+
+create or replace function public.guard_institution_owner()
+returns trigger language plpgsql
+as $$ begin
+  if new.owner_id <> old.owner_id then
+    raise exception 'Institution ownership cannot be changed through this table';
+  end if;
+  return new;
+end $$;
+create trigger institutions_guard_owner before update on public.institutions
+for each row execute function public.guard_institution_owner();
+
+-- Answers are tied to questions belonging to the same exam as their attempt.
+create or replace function public.guard_answer_question_exam()
+returns trigger language plpgsql
+as $$ declare attempt_exam uuid; question_exam uuid;
+begin
+  select exam_id into attempt_exam from public.attempts where id=new.attempt_id;
+  select exam_id into question_exam from public.questions where id=new.question_id;
+  if attempt_exam is null or question_exam is null or attempt_exam <> question_exam then
+    raise exception 'Answer question must belong to the attempt exam';
+  end if;
+  return new;
+end $$;
+create trigger answers_guard_exam before insert or update on public.answers
+for each row execute function public.guard_answer_question_exam();
+
+-- Keep score writes on a trusted backend (Edge Function/service role), not in browser clients.
