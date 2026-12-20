@@ -14,27 +14,24 @@ AD ExamHub is a mobile-friendly computer-based testing platform concept by AD We
 ## Try the demo
 Open `index.html` on the deployed site and select **Try demo**, or open `dashboard.html`.
 
-## Development roadmap
-1. Build a multi-question exam editor and question bank.
-2. Add secure authentication and institution/student accounts.
-3. Add a real database, server-side scoring and admin/student dashboards.
+## Simple setup direction
+This version does not use Supabase. The current demo runs in the browser and stores its sample data locally on that device.
+
+## Important limitations
+This is currently a frontend demonstration, not a live multi-school examination service. Local browser storage does not sync between students, devices or institutions. Real student accounts, shared question banks, institution separation, online results and payment processing require a backend service before public production use.
+
+## Next development steps
+1. Improve the exam editor and question bank.
+2. Build a simple hosted backend for accounts, institutions, exams and results.
+3. Connect the dashboards to that backend and test permissions.
 4. Add subscription billing and institution management.
-5. Finish secure backend integration and production testing.
+5. Complete security and production testing.
 6. Package and test the Android application for Play Store submission.
 
-## Important
-The current dashboard is a frontend prototype. Demo data is stored in the browser using local storage. It is not yet a secure live examination service: accounts, server-side data, institution separation, payments and production exam security still need to be implemented.
-
-## Backend foundation
-The initial Supabase/PostgreSQL schema and setup instructions are in the `supabase/` folder. The schema has not been applied to a live Supabase project yet.
-
 ## Installable web app
-The repository includes a web app manifest and service worker. PWA installation requires deployment over HTTPS (for example, GitHub Pages). Offline caching covers the app shell only; live exam operations require a connected backend.
+The repository includes a web app manifest and service worker. PWA installation requires deployment over HTTPS. Offline caching currently covers the app shell only.
 
 ## Website deployment
 A GitHub Actions workflow is included at `.github/workflows/deploy-pages.yml`. It publishes the static website when code is pushed to `main`.
 
-To enable the first deployment, open the repository **Settings → Pages** and set the build/deployment source to **GitHub Actions** if GitHub asks for it. Then check the **Actions** tab for the deployment result. The public website URL is shown by the completed deployment job.
-
-## Backend status
-The Supabase schema and authenticated submission Edge Function are source files only. A Supabase project still needs to be created and connected before sign-in, saved institution data and live exam submission can work.
+To enable deployment, open repository **Settings → Pages** and set the build/deployment source to **GitHub Actions** if GitHub asks for it. Check the **Actions** tab for the deployment result.
