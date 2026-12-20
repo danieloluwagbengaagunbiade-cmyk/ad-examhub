@@ -30,3 +30,11 @@ The initial Supabase/PostgreSQL schema and setup instructions are in the `supaba
 
 ## Installable web app
 The repository includes a web app manifest and service worker. PWA installation requires deployment over HTTPS (for example, GitHub Pages). Offline caching covers the app shell only; live exam operations require a connected backend.
+
+## Website deployment
+A GitHub Actions workflow is included at `.github/workflows/deploy-pages.yml`. It publishes the static website when code is pushed to `main`.
+
+To enable the first deployment, open the repository **Settings → Pages** and set the build/deployment source to **GitHub Actions** if GitHub asks for it. Then check the **Actions** tab for the deployment result. The public website URL is shown by the completed deployment job.
+
+## Backend status
+The Supabase schema and authenticated submission Edge Function are source files only. A Supabase project still needs to be created and connected before sign-in, saved institution data and live exam submission can work.
